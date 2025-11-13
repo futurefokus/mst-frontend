@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MST Solver: Interactive Edge Replacement (Dark)</title>
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🌳 MST Solver (Port 8081)</h1>
+        <p>Click on an edge in the graph to select it for removal</p>
+    </header>
+
+    <div class="container">
+        <div class="input-panel">
+            
+            <div id="example-container">
+                <h3>Example Graph</h3>
+                <textarea id="exampleInput" rows="10" readonly>{
+  "graphs": [
+    {
+      "nodes": ["A", "B", "C", "D", "E"],
+      "edges": [
+        {"from": "A", "to": "B", "weight": 4},
+        {"from": "A", "to": "C", "weight": 3},
+        {"from": "B", "to": "C", "weight": 2},
+        {"from": "B", "to": "D", "weight": 5},
+        {"from": "C", "to": "D", "weight": 7},
+        {"from": "C", "to": "E", "weight": 8},
+        {"from": "D", "to": "E", "weight": 6}
+      ]
+    }
+  ]
+}</textarea>
+                <button id="copyExampleBtn" class="secondary-btn">Copy Example to Input</button>
+            </div>
+            <h2>Graph Input (JSON)</h2>
+            <textarea id="jsonInput" rows="18" cols="50"></textarea>
+            
+            <button id="buildMstBtn" class="primary-btn">Compute MST / Replace Edge</button>
+            
+        </div>
+
+        <div class="visualization-panel">
+            <div id="messageArea" class="message-box">
+                <p>Enter valid JSON and click "Compute MST" to start</p>
+            </div>
+            <div id="network" class="network-container"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
